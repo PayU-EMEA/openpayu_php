@@ -151,7 +151,7 @@ class OpenPayU_Util
 
     /**
      * @param array $array
-     * @return bool|stdClass
+     * @return mixed
      */
     public static function parseArrayToObject($array)
     {
@@ -179,7 +179,7 @@ class OpenPayU_Util
             return $object;
         }
 
-        return false;
+        return array();
     }
 
     /**
