@@ -197,4 +197,19 @@ class OpenPayU_UtilTest extends TestCase
         $this->assertEquals($result->properties[0]->value, OpenPayU_Configuration::getFullSenderName());
     }
 
+    public function testPayMethodsKeepsEmptyListsInTheResponse(): void
+    {
+        $result = OpenPayU_Retrieve::verifyResponse([
+            'code' => 200,
+            'response' => json_encode([
+                'status' => ['statusCode' => 'SUCCESS'],
+                'cardTokens' => [],
+                'payByLinks' => [['name' => 'Example bank']],
+            ]),
+        ]);
+
+        $this->assertSame([], $result->getResponse()->cardTokens);
+        $this->assertSame('Example bank', $result->getResponse()->payByLinks[0]->name);
+        $this->assertSame('SUCCESS', $result->getStatus());
+    }
 }
